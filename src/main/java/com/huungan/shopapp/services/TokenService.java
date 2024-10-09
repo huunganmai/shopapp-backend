@@ -74,6 +74,7 @@ public class TokenService implements ITokenService {
         String token = jwtTokenUtils.generateToken(user);
         LocalDateTime currentDateTime = LocalDateTime.now();
         existingToken.setExpirationDate(currentDateTime.plusSeconds(expiration));
+        existingToken.setRevoked(false);
         existingToken.setRefreshExpirationDate(currentDateTime.plusSeconds(expirationRefreshToken));
         existingToken.setToken(token);
         existingToken.setRefreshToken(UUID.randomUUID().toString());

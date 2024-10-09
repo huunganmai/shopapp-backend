@@ -1,6 +1,8 @@
 package com.huungan.shopapp.components;
 
+import com.huungan.shopapp.exceptions.DataNotFoundException;
 import com.huungan.shopapp.exceptions.InvalidParamException;
+import com.huungan.shopapp.exceptions.RevokedTokenException;
 import com.huungan.shopapp.models.Token;
 import com.huungan.shopapp.models.User;
 import com.huungan.shopapp.repositories.TokenRepository;
@@ -79,12 +81,12 @@ public class JwtTokenUtils {
     }
 
 
-    public boolean validateToken(String token, User userDetails) {
+    public boolean validateToken(String token, User userDetails) throws Exception {
         try {
             String phoneNumber = extractPhoneNumber(token);
             Token existingToken = tokenRepository.findByToken(token);
             if(existingToken == null || existingToken.isRevoked() || !userDetails.isActive()) {
-                return false;
+                throw new RevokedTokenException("loi");
             }
             return (phoneNumber.equals(userDetails.getUsername()) && !isTokenExpired(token));
         } catch (MalformedJwtException e) {
@@ -95,6 +97,8 @@ public class JwtTokenUtils {
             logger.error("JWT token is unsupported: {}", e.getMessage());
         } catch (IllegalArgumentException e) {
             logger.error("JWT claims string is empty: {}", e.getMessage());
+        } catch (RevokedTokenException e) {
+            throw new RevokedTokenException(e.getMessage());
         }
         return false;
     }

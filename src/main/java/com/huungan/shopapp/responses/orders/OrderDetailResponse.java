@@ -29,10 +29,13 @@ public class OrderDetailResponse {
 
     private String color;
 
+    private String thumbnail;
+
     public static OrderDetailResponse fromOrderDetail(OrderDetail orderDetail) {
         return OrderDetailResponse.builder()
                 .id(orderDetail.getId())
                 .productId(orderDetail.getProduct().getId())
+                .thumbnail(orderDetail.getProduct().getThumbnail())
                 .orderId(orderDetail.getOrder().getId())
                 .price(orderDetail.getPrice())
                 .numberOfProducts(orderDetail.getNumberOfProducts())

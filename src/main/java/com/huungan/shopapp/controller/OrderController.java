@@ -84,7 +84,8 @@ public class OrderController {
         OrderResponse orderResponse = OrderResponse.fromOrder(existingOrder);
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
-                .message(localizationUtils.getLocalizedMessage(MessageKeys.FIND_ORDER_BY_ID_SUCCESSFULLY))
+                .message(localizationUtils.getLocalizedMessage(MessageKeys.FIND_ORDER_BY_ID_SUCCESSFULLY, id))
+                .data(orderResponse)
                 .build());
 
 //        try {

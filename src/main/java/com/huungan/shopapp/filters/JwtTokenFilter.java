@@ -33,7 +33,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
     protected void doFilterInternal(@NonNull HttpServletRequest request,
                                     @NonNull HttpServletResponse response,
                                     @NonNull FilterChain filterChain)
-            throws ServletException, IOException {
+            throws IOException, ServletException {
         try {
             if(isBypassToken(request)) {
                 filterChain.doFilter(request, response); // enable bypass
@@ -79,14 +79,14 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         String requestPath = request.getServletPath();
         String requestMethod = request.getMethod();
 
-        if(requestPath.startsWith(String.format("%s/orders", apiPrefix)) && requestMethod.equals("GET")) {
-            if(requestPath.matches(String.format("%s/orders/\\d+", apiPrefix))) {
-                return true;
-            }
-            if(requestPath.equals(String.format("%s/orders", apiPrefix))) {
-                return true;
-            }
-        }
+//        if(requestPath.startsWith(String.format("%s/orders", apiPrefix)) && requestMethod.equals("GET")) {
+//            if(requestPath.matches(String.format("%s/orders/\\d+", apiPrefix))) {
+//                return true;
+//            }
+//            if(requestPath.equals(String.format("%s/orders", apiPrefix))) {
+//                return true;
+//            }
+//        }
 
         for(Pair<String, String> bypassToken: bypassTokens) {
             if(request.getServletPath().contains(bypassToken.getFirst()) &&

@@ -29,7 +29,7 @@ public class ProductRedisService implements IProductRedisService{
         Sort sort = pageRequest.getSort();
         String sortDirection = sort.getOrderFor("id")
                 .getDirection() == Sort.Direction.ASC ? "asc" : "desc";
-        String key = String.format("%s:%d:%d:%s", keyword, pageNumber, pageSize, sortDirection);
+        String key = String.format("%s:%d:%d:%d:%s", keyword, categoryId, pageNumber, pageSize, sortDirection);
         return key;
     }
 

@@ -51,6 +51,11 @@ public class WebSecurityConfig {
                             )
                             .permitAll()
 
+                            // Users
+                            .requestMatchers(HttpMethod.GET,
+                                    String.format("%s/users", apiPrefix)).hasAnyRole(Role.ADMIN)
+//                            .requestMatchers(HttpMethod.PUT,
+//                                    String.format("%s/users/reset-password/**", apiPrefix)).hasAnyRole(Role.ADMIN)
                             // Category
                             .requestMatchers(HttpMethod.POST,
                                     String.format("%s/categories/**", apiPrefix)).hasAnyRole(Role.ADMIN)

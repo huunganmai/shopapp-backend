@@ -15,6 +15,8 @@ import com.huungan.shopapp.repositories.UserRepository;
 import com.huungan.shopapp.utils.MessageKeys;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -22,7 +24,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -162,5 +166,34 @@ public class UserService implements IUserService{
         }
 
         return userRepository.save(existingUser);
+    }
+
+    @Override
+    public Page<User> findAll(String keyword, Pageable pageable) {
+        return userRepository.findAll(keyword, pageable);
+    }
+
+    @Override
+    @Transactional
+    public void resetPassword(Long userId, String newPassword) throws DataNotFoundException {
+        User exsistingUser = userRepository.findById(userId)
+                .orElseThrow(() -> new DataNotFoundException(
+                        localizationUtils.getLocalizedMessage(MessageKeys.USER_NOT_FOUND)));
+        String encoderPassword = passwordEncoder.encode(newPassword);
+        exsistingUser.setPassword(encoderPassword);
+        userRepository.save(exsistingUser);
+
+        List<Token> tokens = tokenRepository.findByUser(exsistingUser);
+        tokenRepository.deleteAll(tokens);
+    }
+
+    @Override
+    @Transactional
+    public void enableOrBlock (Long userId, Boolean active) throws DataNotFoundException {
+        User exsistingUser = userRepository.findById(userId)
+                .orElseThrow(() -> new DataNotFoundException(
+                        localizationUtils.getLocalizedMessage(MessageKeys.USER_NOT_FOUND, userId)));
+        exsistingUser.setActive(active);
+        userRepository.save(exsistingUser);
     }
 }

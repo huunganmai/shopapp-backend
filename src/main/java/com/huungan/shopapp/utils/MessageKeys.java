@@ -2,14 +2,18 @@ package com.huungan.shopapp.utils;
 
 public class MessageKeys {
     public static final String LOGIN_SUCCESSFULLY =  "user.login.login_successfully";
-    public static final String REGISTER_SUCCESSFULLY =  "user.login.register_successfully";
     public static final String LOGIN_FAILED =  "user.login.login_failed";
+    public static final String REGISTER_SUCCESSFULLY =  "user.register.register_successfully";
     public static final String PASSWORD_NOT_MATCH =  "user.register.password_not_match";
     public static final String USER_IS_LOCKED = "user.login.user_is_locked";
     public static final String WRONG_PHONE_PASSWORD = "user.login.wrong_phone_password";
     public static final String ROLE_DOES_NOT_EXISTS = "user.login.role_not_exist";
     public static final String PHONE_EXISTING = "user.register.phone_existing";
     public static final String USER_NOT_FOUND = "user.find_by_id.not_found";
+    public static final String USER_BLOCK_SUCCESSFULLY = "user.block.successfully";
+    public static final String USER_BLOCK_FAILED = "user.block.failed";
+    public static final String USER_ACTIVE_SUCCESSFULLY = "user.active.successfully";
+    public static final String USER_ACTIVE_FAILED = "user.active.failed";
 
     public static final String INSERT_CATEGORY_SUCCESSFULLY = "category.create_category.create_successfully";
     public static final String DELETE_CATEGORY_SUCCESSFULLY = "category.delete_category.delete_successfully";

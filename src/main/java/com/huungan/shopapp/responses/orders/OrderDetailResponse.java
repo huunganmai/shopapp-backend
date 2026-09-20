@@ -2,6 +2,7 @@ package com.huungan.shopapp.responses.orders;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.huungan.shopapp.models.OrderDetail;
+import com.huungan.shopapp.models.Product;
 import lombok.*;
 
 @Getter
@@ -15,8 +16,8 @@ public class OrderDetailResponse {
     @JsonProperty("order_id")
     private Long orderId;
 
-    @JsonProperty("product_id")
-    private Long productId;
+    @JsonProperty("product")
+    private Product product;
 
     @JsonProperty("price")
     private Float price;
@@ -29,13 +30,13 @@ public class OrderDetailResponse {
 
     private String color;
 
-    private String thumbnail;
+//    private String thumbnail;
 
     public static OrderDetailResponse fromOrderDetail(OrderDetail orderDetail) {
         return OrderDetailResponse.builder()
                 .id(orderDetail.getId())
-                .productId(orderDetail.getProduct().getId())
-                .thumbnail(orderDetail.getProduct().getThumbnail())
+                .product(orderDetail.getProduct())
+//                .thumbnail(orderDetail.getProduct().getThumbnail())
                 .orderId(orderDetail.getOrder().getId())
                 .price(orderDetail.getPrice())
                 .numberOfProducts(orderDetail.getNumberOfProducts())

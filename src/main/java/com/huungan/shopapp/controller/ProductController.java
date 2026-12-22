@@ -146,8 +146,8 @@ public class ProductController {
         Product updateProduct = productService.updateProduct(id, productDTO);
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
-                .data(productDTO)
-                .message(localizationUtils.getLocalizedMessage(MessageKeys.UPDATE_PRODUCT_BY_ID_SUCCESSFULLY))
+                .data(ProductResponse.fromProduct(updateProduct))
+                .message(localizationUtils.getLocalizedMessage(MessageKeys.UPDATE_PRODUCT_BY_ID_SUCCESSFULLY, id))
                 .build());
     }
 

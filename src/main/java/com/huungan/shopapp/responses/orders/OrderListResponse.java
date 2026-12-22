@@ -11,6 +11,10 @@ import java.util.List;
 @Setter
 @Builder
 public class OrderListResponse {
-    private List<OrderResponse> orderResponses;
+    private List<OrderResponse> orders;
     private int totalPages;
+
+    public List<OrderResponse> getOrderResponses() {
+        return orders;
+    }
 }

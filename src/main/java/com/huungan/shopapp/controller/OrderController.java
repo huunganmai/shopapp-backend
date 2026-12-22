@@ -107,10 +107,15 @@ public class OrderController {
         PageRequest pageRequest = PageRequest.of(page, limit, Sort.by("id").ascending());
         Page<OrderResponse> orderPage = orderService.getOrderByKeyword(keyword, pageRequest)
                 .map(OrderResponse::fromOrder);
+        int totalPages = orderPage.getTotalPages();
         List<OrderResponse> orderResponses = orderPage.getContent();
+        OrderListResponse orderListResponse = OrderListResponse.builder()
+                .orders(orderResponses)
+                .totalPages(totalPages)
+                .build();
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
-                .data(orderResponses)
+                .data(orderListResponse)
                 .build());
     }
 
@@ -140,7 +145,8 @@ public class OrderController {
         // soft delete => update field active = false
         orderService.deleteOrder(id);
         return ResponseEntity.ok(ResponseObject.builder()
-                .message(String.format("Deleted order with id: %d", id))
+                .status(HttpStatus.OK)
+                .message(localizationUtils.getLocalizedMessage(MessageKeys.DELETE_ORDER_SUCCESSFULLY, id))
                 .build());
     }
 }

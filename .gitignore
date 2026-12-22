@@ -36,3 +36,5 @@ build/
 /uploads/
 
 *.yml
+!application.example.yml
+!**/application.example.yml

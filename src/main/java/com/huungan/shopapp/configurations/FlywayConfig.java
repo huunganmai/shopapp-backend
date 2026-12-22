@@ -27,8 +27,9 @@ public class FlywayConfig {
         Flyway flyway = Flyway.configure()
                 .dataSource(dataSource())
                 .locations(flywayLocations)
-                .baselineOnMigrate(true)//default baseline is V1
+                .baselineOnMigrate(true)
                 .baselineVersion("0")
+                .outOfOrder(true)
                 .load();
         flyway.migrate();//run .sql file, IF VERSION IS NEWER
         System.out.println("migrating...");

@@ -21,8 +21,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
@@ -40,19 +38,8 @@ public class ProductController {
 
     @PostMapping("")
     public ResponseEntity<ResponseObject> createProduct(
-            @Valid @RequestBody ProductDTO productDTO,
-            BindingResult result
+            @Valid @RequestBody ProductDTO productDTO
     ) throws Exception {
-        if(result.hasErrors()) {
-            List<String> errorMessages = result.getFieldErrors()
-                    .stream()
-                    .map(FieldError::getDefaultMessage)
-                    .toList();
-            return ResponseEntity.badRequest().body(ResponseObject.builder()
-                    .status(HttpStatus.BAD_REQUEST)
-                    .message(String.join("; ", errorMessages))
-                    .build());
-        }
         Product newProduct = productService.createProduct(productDTO);
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
@@ -146,8 +133,8 @@ public class ProductController {
         Product updateProduct = productService.updateProduct(id, productDTO);
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
-                .data(productDTO)
-                .message(localizationUtils.getLocalizedMessage(MessageKeys.UPDATE_PRODUCT_BY_ID_SUCCESSFULLY))
+                .data(ProductResponse.fromProduct(updateProduct))
+                .message(localizationUtils.getLocalizedMessage(MessageKeys.UPDATE_PRODUCT_BY_ID_SUCCESSFULLY, id))
                 .build());
     }
 

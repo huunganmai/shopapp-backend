@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "roles")
+@Table(name = "social_accounts")
 @Data
 @Getter
 @Setter
@@ -27,4 +27,8 @@ public class SocialAccount {
 
     @Column(name = "name", nullable = false, length = 100)
     private String name;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 }

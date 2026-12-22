@@ -17,8 +17,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,20 +32,8 @@ public class OrderController {
     @PostMapping("")
     // POST http://localhost:8088/api/v1/orders
     public ResponseEntity<ResponseObject> createOrder(
-            @Valid @RequestBody OrderDTO orderDTO,
-            BindingResult result
+            @Valid @RequestBody OrderDTO orderDTO
     ) throws Exception {
-        if(result.hasErrors()) {
-            List<String> errorMessages = result.getFieldErrors()
-                    .stream()
-                    .map(FieldError::getDefaultMessage)
-                    .toList();
-            return ResponseEntity.badRequest().body(ResponseObject.builder()
-                    .status(HttpStatus.BAD_REQUEST)
-                    .message(String.join(";", errorMessages))
-                    .build());
-        }
-
         Order order = orderService.createOrder(orderDTO);
         OrderResponse orderResponse = OrderResponse.fromOrder(order);
         return ResponseEntity.ok().body(ResponseObject.builder()

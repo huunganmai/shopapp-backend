@@ -12,7 +12,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,22 +25,8 @@ public class CategoryController {
 
     @PostMapping("")
     public ResponseEntity<ResponseObject> insertCategory(
-            @Valid @RequestBody CategoryDTO categoryDTO,
-            BindingResult result
+            @Valid @RequestBody CategoryDTO categoryDTO
     ) {
-        if(result.hasErrors()) {
-            List<String> errorMessages = result.getFieldErrors()
-                    .stream()
-                    .map(fieldError -> fieldError.getDefaultMessage())
-                    .toList();
-            return ResponseEntity.ok().body(ResponseObject.builder()
-                    .message(errorMessages.toString())
-                    .status(HttpStatus.BAD_REQUEST)
-                    .build());
-//            return ResponseEntity.badRequest().body(CategoryResponse.builder()
-//                            .error(localizationUtils.getLocalizedMessage(MessageKeys.INSERT_CATEGORY_FAILED))
-//                    .build());
-        }
         Category newCategory = categoryService.createCategory(categoryDTO);
         return ResponseEntity.ok().body(ResponseObject.builder()
                 .status(HttpStatus.OK)
@@ -50,10 +35,6 @@ public class CategoryController {
                         .category(newCategory)
                         .build())
                 .build());
-//        return ResponseEntity.ok(CategoryResponse.builder()
-//                        .message(localizationUtils.getLocalizedMessage(MessageKeys.INSERT_CATEGORY_SUCCESSFULLY))
-//                        .category(newCategory)
-//                .build());
     }
 
 

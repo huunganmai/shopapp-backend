@@ -26,8 +26,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -44,19 +42,8 @@ public class UserController {
 
     @PostMapping("/register")
     public ResponseEntity<ResponseObject> createUser(
-            @Valid @RequestBody UserDTO userDTO,
-            BindingResult result
+            @Valid @RequestBody UserDTO userDTO
     ) throws Exception {
-        if(result.hasErrors()) {
-            List<String> errorMessages = result.getFieldErrors()
-                    .stream()
-                    .map(FieldError::getDefaultMessage)
-                    .toList();
-            return ResponseEntity.badRequest().body(ResponseObject.builder()
-                    .status(HttpStatus.BAD_REQUEST)
-                    .data(errorMessages)
-                    .build());
-        }
         if(!userDTO.getPassword().equals(userDTO.getRetypePassword())) {
             return ResponseEntity.badRequest().body(ResponseObject.builder()
                     .status(HttpStatus.BAD_REQUEST)
